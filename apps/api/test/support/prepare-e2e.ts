@@ -1,5 +1,7 @@
 import pg from "pg";
+import { saveUser } from "../../src/auth/service.js";
 import { loadConfig } from "../../src/config.js";
+import { createPool } from "../../src/db.js";
 import { migrate } from "../../src/migrations.js";
 
 // Crea desde cero la base de las pruebas E2E. El nombre está fijo para que este
@@ -16,3 +18,9 @@ await client.query(`DROP DATABASE IF EXISTS ${NAME} WITH (FORCE)`);
 await client.query(`CREATE DATABASE ${NAME}`);
 await client.end();
 await migrate(url.href);
+
+const { E2E_EMAIL, E2E_PASSWORD } = process.env;
+if (!E2E_EMAIL || !E2E_PASSWORD) throw new Error("Faltan E2E_EMAIL y E2E_PASSWORD.");
+const pool = createPool(url.href);
+await saveUser(pool, E2E_EMAIL, E2E_PASSWORD);
+await pool.end();

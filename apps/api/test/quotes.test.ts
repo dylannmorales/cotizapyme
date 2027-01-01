@@ -1,9 +1,7 @@
-import request from "supertest";
 import { describe, expect, it, vi } from "vitest";
-import { createApp } from "../src/app.js";
 import { UnknownClientError, type QuoteRepository } from "../src/quotes/repository.js";
 import { validateNewQuote } from "../src/quotes/validation.js";
-import { fakeClients } from "./support/fake-clients.js";
+import { signedInApi } from "./support/app.js";
 import { fakeQuotes } from "./support/fake-quotes.js";
 
 const valid = { clientId: "1", title: "Pintura", amount: 1000 };
@@ -43,10 +41,7 @@ describe("validateNewQuote", () => {
 });
 
 describe("/api/quotes", () => {
-  const api = (overrides?: Partial<QuoteRepository>) =>
-    request(
-      createApp({ checkDatabase: async () => {}, clients: fakeClients(), quotes: fakeQuotes(overrides) }),
-    );
+  const api = (overrides?: Partial<QuoteRepository>) => signedInApi({ quotes: fakeQuotes(overrides) });
 
   it("lista las cotizaciones", async () => {
     const res = await api().get("/api/quotes");

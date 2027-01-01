@@ -9,13 +9,16 @@
     "start": "node --env-file-if-exists=../../.env dist/server.js",
     "start:e2e": "tsx test/support/prepare-e2e.ts && tsx src/server.ts",
     "migrate": "tsx --env-file-if-exists=../../.env src/migrate.ts",
+    "create-user": "tsx --env-file-if-exists=../../.env src/create-user.ts",
     "reminders": "tsx --env-file-if-exists=../../.env src/send-reminders.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run --exclude \"test/**/*.integration.test.ts\"",
     "test:integration": "vitest run .integration.test.ts"
   },
   "dependencies": {
+    "cookie": "^2.0.2",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
     "node-pg-migrate": "^9.0.1",
     "nodemailer": "^11.4.1",
     "pg": "^8.23.1"

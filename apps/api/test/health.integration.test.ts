@@ -1,9 +1,7 @@
 import request from "supertest";
 import { afterEach, expect, it, vi } from "vitest";
-import { createApp } from "../src/app.js";
-import { createClientRepository } from "../src/clients/repository.js";
 import { checkDatabase, createPool } from "../src/db.js";
-import { createQuoteRepository } from "../src/quotes/repository.js";
+import { createTestApp } from "./support/app.js";
 import { developmentDatabaseUrl } from "./support/database.js";
 
 afterEach(() => {
@@ -13,11 +11,7 @@ afterEach(() => {
 async function getHealth(databaseUrl: string) {
   const pool = createPool(databaseUrl);
   try {
-    const app = createApp({
-      checkDatabase: () => checkDatabase(pool),
-      clients: createClientRepository(pool),
-      quotes: createQuoteRepository(pool),
-    });
+    const app = createTestApp({ checkDatabase: () => checkDatabase(pool) });
     return await request(app).get("/api/health");
   } finally {
     await pool.end();
