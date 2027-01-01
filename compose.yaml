@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: cotizapyme
+      POSTGRES_PASSWORD: solo_local
+      POSTGRES_DB: cotizapyme
+    ports:
+      # Solo accesible desde este equipo, no desde la red.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - datos-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cotizapyme"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  datos-db:

@@ -1,0 +1,13 @@
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    port: 5173,
+    strictPort: true,
+    // La web llama a /api en su mismo origen, así no hace falta configurar CORS.
+    proxy: { "/api": "http://localhost:3000" },
+  },
+  test: { environment: "jsdom" },
+});
