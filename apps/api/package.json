@@ -9,6 +9,7 @@
     "start": "node --env-file-if-exists=../../.env dist/server.js",
     "start:e2e": "tsx test/support/prepare-e2e.ts && tsx src/server.ts",
     "migrate": "tsx --env-file-if-exists=../../.env src/migrate.ts",
+    "reminders": "tsx --env-file-if-exists=../../.env src/send-reminders.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run --exclude \"test/**/*.integration.test.ts\"",
     "test:integration": "vitest run .integration.test.ts"
@@ -16,12 +17,18 @@
   "dependencies": {
     "express": "^5.3.0",
     "node-pg-migrate": "^9.0.1",
+    "nodemailer": "^11.4.1",
     "pg": "^8.23.1"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
+    "@types/mailparser": "^3.9.0",
+    "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
+    "@types/smtp-server": "^3.5.13",
     "@types/supertest": "^7.2.1",
+    "mailparser": "^3.15.17",
+    "smtp-server": "^3.23.5",
     "supertest": "^7.3.2",
     "tsx": "^4.23.18",
     "vitest": "^5.1.2"

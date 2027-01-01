@@ -16,5 +16,12 @@ services:
       timeout: 3s
       retries: 15
 
+  # Recibe los correos de desarrollo y los muestra en http://localhost:8025.
+  correo:
+    image: axllent/mailpit:v1.35.2
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+
 volumes:
   datos-db:
