@@ -2,6 +2,9 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 
+// La lista de clientes tiene sus propias pruebas.
+vi.mock("./clients/Clients", () => ({ Clients: () => null }));
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();

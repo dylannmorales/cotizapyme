@@ -1,12 +1,15 @@
 import express, { type ErrorRequestHandler, type Express } from "express";
+import type { ClientRepository } from "./clients/repository.js";
+import { createClientRoutes } from "./clients/routes.js";
 
 export interface AppDependencies {
   /** Se rechaza si la base de datos no está disponible. */
   checkDatabase: () => Promise<void>;
+  clients: ClientRepository;
 }
 
 /** Crea la app sin abrir un puerto, para poder probarla de forma aislada. */
-export function createApp({ checkDatabase }: AppDependencies): Express {
+export function createApp({ checkDatabase, clients }: AppDependencies): Express {
   const app = express();
   app.disable("x-powered-by");
   app.use(express.json());
@@ -21,6 +24,8 @@ export function createApp({ checkDatabase }: AppDependencies): Express {
       res.status(503).json({ status: "error", database: "unavailable" });
     }
   });
+
+  app.use("/api/clients", createClientRoutes(clients));
 
   app.use((_req, res) => {
     res.status(404).json({ error: "Ruta no encontrada" });

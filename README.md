@@ -2,8 +2,9 @@
 
 Aplicación para que una pyme registre sus cotizaciones y no olvide hacerles seguimiento.
 
-**Estado:** en desarrollo. Por ahora existe la base técnica. Clientes, cotizaciones,
-recordatorios y panel aún no están construidos.
+**Estado:** en desarrollo. Ya se pueden crear y listar clientes. Cotizaciones,
+recordatorios y panel aún no están construidos. Todavía no hay inicio de sesión, así
+que no debe publicarse con datos reales.
 
 ## Tecnologías
 
@@ -17,10 +18,12 @@ Necesitas Node 22.22.2 o superior y Docker.
 npm install
 cp .env.example .env
 docker compose up -d --wait
+npm run migrate
 npm run dev
 ```
 
-Abre http://localhost:5173.
+Abre http://localhost:5173. Después de actualizar el código, repite `npm install` y
+`npm run migrate`.
 
 ## Pruebas
 
@@ -30,6 +33,9 @@ Abre http://localhost:5173.
 | `npm test` | Lógica de la API y componentes | No |
 | `npm run test:integration` | API con PostgreSQL real | Sí |
 | `npm run test:e2e` | Flujo completo en Chromium | Sí |
+
+Las pruebas de integración y E2E crean sus propias bases en el mismo servidor de
+PostgreSQL, por lo que no modifican tus datos de desarrollo.
 
 Antes de la primera prueba E2E, ejecuta `npx playwright install chromium`.
 
@@ -50,4 +56,8 @@ docs       Criterios de aceptación y casos límite de cada tarea
   puerto y simular fallas de la base de datos.
 - **Pruebas en varios niveles:** las unitarias son rápidas y cubren los casos límite.
   Las de integración y E2E confirman que las piezas reales funcionan juntas.
+- **Migraciones en SQL:** cada cambio de la base queda versionado y se aplica igual en
+  todos los equipos.
+- **Correo único garantizado por la base:** comprobarlo solo en el código fallaría con
+  dos altas simultáneas.
 - **Proxy en desarrollo:** la web llama a `/api` en su mismo origen y no requiere CORS.

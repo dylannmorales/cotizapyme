@@ -1,3 +1,4 @@
+import { Clients } from "./clients/Clients";
 import { useEffect, useState } from "react";
 
 const MESSAGES = {
@@ -24,6 +25,7 @@ export function App() {
     <main>
       <h1>CotizaPyme</h1>
       <p role="status">{MESSAGES[status]}</p>
+      <Clients />
     </main>
   );
 }

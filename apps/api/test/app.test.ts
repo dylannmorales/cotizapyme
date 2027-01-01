@@ -1,6 +1,7 @@
 import request from "supertest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApp } from "../src/app.js";
+import { fakeClients } from "./support/fake-clients.js";
 
 beforeEach(() => {
   vi.spyOn(console, "error").mockImplementation(() => {});
@@ -11,7 +12,7 @@ afterEach(() => {
 
 describe("GET /api/health", () => {
   it("responde 200 cuando la base de datos contesta", async () => {
-    const app = createApp({ checkDatabase: async () => {} });
+    const app = createApp({ checkDatabase: async () => {}, clients: fakeClients() });
     const res = await request(app).get("/api/health");
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ status: "ok", database: "ok" });
@@ -19,6 +20,7 @@ describe("GET /api/health", () => {
 
   it("responde 503 sin revelar el error interno cuando la base falla", async () => {
     const app = createApp({
+      clients: fakeClients(),
       checkDatabase: async () => {
         throw new Error("detalle interno");
       },
@@ -30,7 +32,7 @@ describe("GET /api/health", () => {
 });
 
 describe("errores generales", () => {
-  const app = createApp({ checkDatabase: async () => {} });
+  const app = createApp({ checkDatabase: async () => {}, clients: fakeClients() });
 
   it("responde 404 en JSON si la ruta no existe", async () => {
     const res = await request(app).get("/api/no-existe");

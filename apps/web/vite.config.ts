@@ -7,7 +7,7 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     // La web llama a /api en su mismo origen, así no hace falta configurar CORS.
-    proxy: { "/api": "http://localhost:3000" },
+    proxy: { "/api": process.env.API_URL ?? "http://localhost:3000" },
   },
   test: { environment: "jsdom" },
 });

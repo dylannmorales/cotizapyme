@@ -7,12 +7,15 @@
     "dev": "tsx watch --env-file-if-exists=../../.env src/server.ts",
     "build": "tsc -p tsconfig.build.json",
     "start": "node --env-file-if-exists=../../.env dist/server.js",
+    "start:e2e": "tsx test/support/prepare-e2e.ts && tsx src/server.ts",
+    "migrate": "tsx --env-file-if-exists=../../.env src/migrate.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run --exclude \"test/**/*.integration.test.ts\"",
     "test:integration": "vitest run .integration.test.ts"
   },
   "dependencies": {
     "express": "^5.3.0",
+    "node-pg-migrate": "^9.0.1",
     "pg": "^8.23.1"
   },
   "devDependencies": {

@@ -1,27 +1,35 @@
+import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
 
 const isCI = Boolean(process.env.CI);
+// Puertos y base propios, para no usar los servidores ni los datos de desarrollo.
+const API_URL = "http://localhost:3100";
+const WEB_URL = "http://localhost:5273";
+
+if (existsSync(".env")) process.loadEnvFile(".env");
+if (!process.env.DATABASE_URL) throw new Error("Falta DATABASE_URL. Copia .env.example como .env.");
+const databaseUrl = new URL(process.env.DATABASE_URL);
+databaseUrl.pathname = "/cotizapyme_e2e";
 
 export default defineConfig({
   testDir: "e2e",
   forbidOnly: isCI,
   reporter: isCI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {
-    baseURL: "http://localhost:5173",
+    baseURL: WEB_URL,
     trace: "retain-on-failure",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: [
     {
-      command: "npm run dev -w @cotizapyme/api",
-      // "port" solo espera a que la API escuche. Si la base falla, lo informa la prueba.
-      port: 3000,
-      reuseExistingServer: !isCI,
+      command: "npm run start:e2e -w @cotizapyme/api",
+      url: `${API_URL}/api/health`,
+      env: { DATABASE_URL: databaseUrl.href, PORT: "3100" },
     },
     {
-      command: "npm run dev -w @cotizapyme/web",
-      url: "http://localhost:5173",
-      reuseExistingServer: !isCI,
+      command: "npm run dev -w @cotizapyme/web -- --port 5273",
+      url: WEB_URL,
+      env: { API_URL },
     },
   ],
 });
