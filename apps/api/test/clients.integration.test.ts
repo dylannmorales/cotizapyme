@@ -15,7 +15,7 @@ beforeAll(async () => {
   clients = createClientRepository(pool);
 });
 beforeEach(async () => {
-  await pool.query("TRUNCATE clients");
+  await pool.query("TRUNCATE clients CASCADE");
 });
 afterAll(async () => {
   await pool?.end();
