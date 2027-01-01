@@ -23,12 +23,20 @@ export function App() {
   }, []);
 
   return (
-    <main>
-      <h1>CotizaPyme</h1>
-      <p role="status">{MESSAGES[status]}</p>
-      <Session>
-        <Workspace />
-      </Session>
-    </main>
+    <>
+      <header className="app-header">
+        <h1>CotizaPyme</h1>
+      </header>
+      <main>
+        <Session>
+          <Workspace />
+        </Session>
+      </main>
+      <footer className="app-footer">
+        <p role="status" data-status={status}>
+          {MESSAGES[status]}
+        </p>
+      </footer>
+    </>
   );
 }

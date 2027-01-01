@@ -24,6 +24,7 @@
     "glob": "^15.0.21"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "1.63.0",
     "@types/node": "^22.20.8",
     "concurrently": "^10.1.0",

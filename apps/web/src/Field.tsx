@@ -8,7 +8,7 @@ interface FieldProps {
 
 export function InputField({ label, error, ...input }: FieldProps & InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <div>
+    <div className="field">
       <label htmlFor={input.id}>{label}</label>
       <input {...input} {...errorAttributes(input.id, error)} />
       <FieldError id={input.id} error={error} />
@@ -18,7 +18,7 @@ export function InputField({ label, error, ...input }: FieldProps & InputHTMLAtt
 
 export function SelectField({ label, error, ...select }: FieldProps & SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <div>
+    <div className="field">
       <label htmlFor={select.id}>{label}</label>
       <select {...select} {...errorAttributes(select.id, error)} />
       <FieldError id={select.id} error={error} />

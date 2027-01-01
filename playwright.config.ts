@@ -43,7 +43,9 @@ export default defineConfig({
       },
     },
     {
-      command: "npm run dev -w @cotizapyme/web -- --port 5273",
+      // Vite rechaza un segundo servidor del mismo proyecto. Aquí es intencional: permite
+      // ejecutar las pruebas con "npm run dev" abierto.
+      command: "npm run dev -w @cotizapyme/web -- --port 5273 --bypass-lock",
       url: WEB_URL,
       env: { API_URL },
     },

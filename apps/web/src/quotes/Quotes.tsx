@@ -20,15 +20,20 @@ export function Quotes({ clients, onChanged }: QuotesProps) {
   }
 
   return (
-    <section aria-labelledby="quotes-title">
+    <section className="quotes" aria-labelledby="quotes-title">
       <h2 id="quotes-title">Cotizaciones</h2>
       {clients.data?.length === 0 && <p>Para crear una cotización, primero agrega un cliente.</p>}
-      {clients.data && clients.data.length > 0 && <QuoteForm clients={clients.data} onCreated={handleChanged} />}
+      {clients.data && clients.data.length > 0 && (
+        <details>
+          <summary>Nueva cotización</summary>
+          <QuoteForm clients={clients.data} onCreated={handleChanged} />
+        </details>
+      )}
       {failed && <LoadError message="No se pudo cargar la lista de cotizaciones." onRetry={reload} />}
       {!items && !failed && <p>Cargando cotizaciones…</p>}
       {items?.length === 0 && <p>Aún no hay cotizaciones.</p>}
       {items && items.length > 0 && (
-        <ul>
+        <ul className="list">
           {items.map((quote) => (
             <QuoteItem key={quote.id} quote={quote} onChanged={handleChanged} />
           ))}

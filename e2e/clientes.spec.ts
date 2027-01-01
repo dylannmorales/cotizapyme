@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("un cliente nuevo aparece en la lista y sigue ahí al recargar", async ({ page }) => {
   await page.goto("/");
+  await page.getByText("Nuevo cliente").click();
   await page.getByLabel("Nombre").fill("Panadería Ñuble");
   await page.getByLabel("Correo").fill("panaderia@example.com");
   await page.getByRole("button", { name: "Guardar cliente" }).click();
@@ -17,6 +18,7 @@ test("un correo repetido se explica y conserva lo escrito", async ({ page, reque
   expect((await request.post("/api/clients", { data: { name: "Primero", email } })).status()).toBe(201);
 
   await page.goto("/");
+  await page.getByText("Nuevo cliente").click();
   await page.getByLabel("Nombre").fill("Segundo");
   await page.getByLabel("Correo").fill(email);
   await page.getByRole("button", { name: "Guardar cliente" }).click();

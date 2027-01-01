@@ -13,6 +13,7 @@ test("el panel se actualiza al crear una cotización y al ganarla, sin recargar"
   const pending = panel.getByRole("definition").first();
   await expect(pending).toHaveText(new RegExp(`^${before.pending.count} por`));
 
+  await page.getByText("Nueva cotización").click();
   await page.getByLabel("Cliente", { exact: true }).selectOption({ label: "Cliente Panel" });
   await page.getByLabel("Detalle").fill("Trabajo del panel");
   await page.getByLabel("Monto en pesos").fill("5.000");

@@ -20,17 +20,25 @@ function Summary({ summary: { pending, won, lost, closeRate } }: { summary: Quot
   const now = Date.now();
   return (
     <>
-      <dl>
-        <dt>Pendientes</dt>
-        <dd>
-          {pending.count} por {formatAmount(pending.amount)}
-        </dd>
-        <dt>Porcentaje de cierre</dt>
-        <dd>
-          {closeRate === null
-            ? "Aún no hay cotizaciones ganadas ni perdidas"
-            : `${formatPercent(closeRate)} (ganadas: ${won}, perdidas: ${lost})`}
-        </dd>
+      <dl className="totals">
+        <div>
+          <dt>Pendientes</dt>
+          <dd>
+            <strong>{pending.count}</strong> por {formatAmount(pending.amount)}
+          </dd>
+        </div>
+        <div>
+          <dt>Porcentaje de cierre</dt>
+          <dd>
+            {closeRate === null ? (
+              "Aún no hay cotizaciones ganadas ni perdidas"
+            ) : (
+              <>
+                <strong>{formatPercent(closeRate)}</strong> (ganadas: {won}, perdidas: {lost})
+              </>
+            )}
+          </dd>
+        </div>
       </dl>
       {pending.oldest.length > 0 && (
         <>
@@ -40,11 +48,13 @@ function Summary({ summary: { pending, won, lost, closeRate } }: { summary: Quot
               Las {pending.oldest.length} con más tiempo sin movimiento, de {pending.count} pendientes.
             </p>
           )}
-          <ul>
+          <ul className="list">
             {pending.oldest.map((quote) => (
-              <li key={quote.id}>
+              <li key={quote.id} className="client">
                 <strong>{quote.title}</strong> <span>{quote.client.name}</span>{" "}
-                <span>{STATUS_LABELS[quote.status]}</span>, {formatWaiting(quote.statusChangedAt, now)}
+                <span className="secondary">
+                  {STATUS_LABELS[quote.status]}, {formatWaiting(quote.statusChangedAt, now)}
+                </span>
               </li>
             ))}
           </ul>

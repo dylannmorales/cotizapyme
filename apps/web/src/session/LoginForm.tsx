@@ -14,7 +14,7 @@ export function LoginForm({ onLogin }: { onLogin: () => void }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate aria-labelledby="login-title">
+    <form className="login" onSubmit={handleSubmit} noValidate aria-labelledby="login-title">
       <h2 id="login-title">Iniciar sesión</h2>
       <InputField
         id="login-email"

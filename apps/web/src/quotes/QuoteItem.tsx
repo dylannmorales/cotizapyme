@@ -23,11 +23,15 @@ export function QuoteItem({ quote, onChanged }: { quote: Quote; onChanged: () =>
   }
 
   return (
-    <li>
-      <strong>{quote.title}</strong> <span>{quote.client.name}</span> <span>{formatAmount(quote.amount)}</span>{" "}
-      <time dateTime={quote.sentAt}>{dateFormatter.format(new Date(quote.sentAt))}</time>{" "}
+    <li className="quote">
+      <strong>{quote.title}</strong> <span>{quote.client.name}</span>{" "}
+      <span className="amount">{formatAmount(quote.amount)}</span>{" "}
+      <time className="secondary" dateTime={quote.sentAt}>
+        {dateFormatter.format(new Date(quote.sentAt))}
+      </time>{" "}
       <select
         aria-label={`Estado de ${quote.title}`}
+        data-status={status}
         value={status}
         disabled={saving}
         onChange={(event) => handleChange(event.target.value as QuoteStatus)}

@@ -75,4 +75,6 @@ docs       Criterios de aceptación y casos límite de cada tarea
   sin duplicar ni perder avisos.
 - **Sesiones en la base y no JWT:** cerrar sesión o renovar una contraseña corta el
   acceso de inmediato, sin esperar a que venza un token.
+- **Accesibilidad en las pruebas E2E:** axe revisa contraste, etiquetas y tamaños en
+  teléfono y escritorio. Detecta solo una parte de los problemas posibles.
 - **Proxy en desarrollo:** la web llama a `/api` en su mismo origen y no requiere CORS.

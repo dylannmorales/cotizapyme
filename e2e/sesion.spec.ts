@@ -35,6 +35,7 @@ test("si la sesión se pierde mientras se usa la página, vuelve al ingreso", as
   await page.goto("/");
   await expect(page.getByRole("region", { name: "Clientes" })).toBeVisible();
   await context.clearCookies();
+  await page.getByText("Nuevo cliente").click();
   await page.getByLabel("Nombre").fill("Cliente sin sesión");
   await page.getByRole("button", { name: "Guardar cliente" }).click();
   await expect(page.getByLabel("Contraseña")).toBeVisible();

@@ -27,7 +27,7 @@ export function Session({ children }: { children: ReactNode }) {
 function LogoutButton({ email, onLogout }: { email: string; onLogout: () => void }) {
   const { failed, saving, save } = useSave();
   return (
-    <div>
+    <div className="account">
       <span>{email}</span>{" "}
       <button type="button" disabled={saving} onClick={() => void save(logout, onLogout)}>
         Cerrar sesión

@@ -2,10 +2,12 @@ import { expect, test } from "@playwright/test";
 
 test("se cotiza a un cliente nuevo y el estado sigue ahí al recargar", async ({ page }) => {
   await page.goto("/");
+  await page.getByText("Nuevo cliente").click();
   await page.getByLabel("Nombre").fill("Taller Maipo");
   await page.getByRole("button", { name: "Guardar cliente" }).click();
 
   // El cliente recién creado se puede elegir sin recargar la página.
+  await page.getByText("Nueva cotización").click();
   await page.getByLabel("Cliente", { exact: true }).selectOption({ label: "Taller Maipo" });
   await page.getByLabel("Detalle").fill("Mantención anual");
   await page.getByLabel("Monto en pesos").fill("1.250.000");
@@ -28,6 +30,7 @@ test("se cotiza a un cliente nuevo y el estado sigue ahí al recargar", async ({
 test("un monto ambiguo se explica y no se guarda", async ({ page, request }) => {
   await request.post("/api/clients", { data: { name: "Cliente Ambiguo" } });
   await page.goto("/");
+  await page.getByText("Nueva cotización").click();
   await page.getByLabel("Cliente", { exact: true }).selectOption({ label: "Cliente Ambiguo" });
   await page.getByLabel("Detalle").fill("Trabajo ambiguo");
   await page.getByLabel("Monto en pesos").fill("1500.50");
