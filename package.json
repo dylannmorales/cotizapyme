@@ -11,11 +11,15 @@
   ],
   "scripts": {
     "dev": "concurrently -k -n api,web \"npm run dev -w @cotizapyme/api\" \"npm run dev -w @cotizapyme/web\"",
+    "migrate": "npm run migrate -w @cotizapyme/api",
     "build": "npm run build --workspaces",
     "typecheck": "npm run typecheck --workspaces && tsc -p tsconfig.json",
     "test": "npm run test --workspaces",
     "test:integration": "npm run test:integration -w @cotizapyme/api",
     "test:e2e": "playwright test"
+  },
+  "overrides": {
+    "glob": "^15.0.21"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",

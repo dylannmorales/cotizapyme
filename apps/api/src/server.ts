@@ -1,10 +1,14 @@
 import { createApp } from "./app.js";
+import { createClientRepository } from "./clients/repository.js";
 import { loadConfig, type Config } from "./config.js";
 import { checkDatabase, createPool } from "./db.js";
 
 const config = readConfigOrExit();
 const pool = createPool(config.databaseUrl);
-const app = createApp({ checkDatabase: () => checkDatabase(pool) });
+const app = createApp({
+  checkDatabase: () => checkDatabase(pool),
+  clients: createClientRepository(pool),
+});
 
 const server = app.listen(config.port, (error) => {
   if (error) {

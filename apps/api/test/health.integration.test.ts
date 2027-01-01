@@ -1,12 +1,9 @@
-import { existsSync } from "node:fs";
 import request from "supertest";
 import { afterEach, expect, it, vi } from "vitest";
 import { createApp } from "../src/app.js";
-import { loadConfig } from "../src/config.js";
+import { createClientRepository } from "../src/clients/repository.js";
 import { checkDatabase, createPool } from "../src/db.js";
-
-const envFile = new URL("../../../.env", import.meta.url);
-if (existsSync(envFile)) process.loadEnvFile(envFile);
+import { developmentDatabaseUrl } from "./support/database.js";
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -15,14 +12,18 @@ afterEach(() => {
 async function getHealth(databaseUrl: string) {
   const pool = createPool(databaseUrl);
   try {
-    return await request(createApp({ checkDatabase: () => checkDatabase(pool) })).get("/api/health");
+    const app = createApp({
+      checkDatabase: () => checkDatabase(pool),
+      clients: createClientRepository(pool),
+    });
+    return await request(app).get("/api/health");
   } finally {
     await pool.end();
   }
 }
 
 it("responde 200 con PostgreSQL real", async () => {
-  const res = await getHealth(loadConfig(process.env).databaseUrl);
+  const res = await getHealth(developmentDatabaseUrl());
   expect(res.status).toBe(200);
   expect(res.body).toEqual({ status: "ok", database: "ok" });
 });
