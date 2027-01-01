@@ -11,7 +11,8 @@ test("se cotiza a un cliente nuevo y el estado sigue ahí al recargar", async ({
   await page.getByLabel("Monto en pesos").fill("1.250.000");
   await page.getByRole("button", { name: "Guardar cotización" }).click();
 
-  const quote = page.getByRole("listitem").filter({ hasText: "Mantención anual" });
+  const quotes = page.getByRole("region", { name: "Cotizaciones" });
+  const quote = quotes.getByRole("listitem").filter({ hasText: "Mantención anual" });
   const status = quote.getByLabel("Estado de Mantención anual");
   await expect(quote).toContainText("Taller Maipo");
   await expect(quote).toContainText("1.250.000");

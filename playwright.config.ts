@@ -13,6 +13,8 @@ databaseUrl.pathname = "/cotizapyme_e2e";
 
 export default defineConfig({
   testDir: "e2e",
+  // Las pruebas comparten una base. De a una, los totales del panel son predecibles.
+  workers: 1,
   forbidOnly: isCI,
   reporter: isCI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {

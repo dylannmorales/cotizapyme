@@ -3,7 +3,7 @@ import { afterAll, beforeAll, beforeEach, expect, it } from "vitest";
 import { createClientRepository, type Client } from "../src/clients/repository.js";
 import { createPool } from "../src/db.js";
 import { createQuoteRepository, UnknownClientError, type QuoteRepository } from "../src/quotes/repository.js";
-import { QUOTE_STATUSES } from "../src/quotes/validation.js";
+import { QUOTE_STATUSES, type QuoteStatus } from "../src/quotes/validation.js";
 import { createTestDatabase } from "./support/database.js";
 
 let database: Awaited<ReturnType<typeof createTestDatabase>>;
@@ -72,4 +72,55 @@ it("actualiza la fecha del estado solo si el estado cambia", async () => {
 
 it("no cambia nada si la cotización no existe", async () => {
   expect(await quotes.changeStatus("999999999999999999", "won")).toBeUndefined();
+});
+
+/** Crea una cotización en cada estado indicado y devuelve sus ids. */
+async function createWithStatus(...statuses: QuoteStatus[]): Promise<string[]> {
+  const ids: string[] = [];
+  for (const status of statuses) {
+    const { id } = await quotes.create({ clientId: client.id, title: status, amount: 1000 });
+    await quotes.changeStatus(id, status);
+    ids.push(id);
+  }
+  return ids;
+}
+
+it("resume en cero y sin porcentaje cuando no hay cotizaciones", async () => {
+  expect(await quotes.summarize()).toEqual({
+    pending: { count: 0, amount: 0, oldest: [] },
+    won: 0,
+    lost: 0,
+    closeRate: null,
+  });
+});
+
+it("cuenta como pendientes las enviadas y respondidas, sin incluirlas en el cierre", async () => {
+  await createWithStatus("sent", "answered", "won", "won", "won", "lost");
+  const summary = await quotes.summarize();
+  expect(summary).toMatchObject({ pending: { count: 2, amount: 2000 }, won: 3, lost: 1, closeRate: 0.75 });
+  expect(summary.pending.oldest.map((quote) => quote.status)).toEqual(["sent", "answered"]);
+});
+
+it.each<[string, QuoteStatus[], number | null]>([
+  ["solo pendientes", ["sent", "answered"], null],
+  ["solo perdidas", ["lost"], 0],
+  ["solo ganadas", ["won"], 1],
+])("calcula el cierre con %s", async (_case, statuses, expected) => {
+  await createWithStatus(...statuses);
+  expect((await quotes.summarize()).closeRate).toBe(expected);
+});
+
+it("devuelve a pendientes una ganada que se reabre", async () => {
+  const [id] = await createWithStatus("won");
+  await quotes.changeStatus(id!, "answered");
+  expect(await quotes.summarize()).toMatchObject({ pending: { count: 1 }, won: 0, closeRate: null });
+});
+
+it("muestra las cinco pendientes con más tiempo sin movimiento, pero las cuenta todas", async () => {
+  const ids = await createWithStatus("sent", "sent", "sent", "sent", "sent", "sent", "sent");
+  // La última creada pasa a ser la que lleva más tiempo sin movimiento.
+  await pool.query("UPDATE quotes SET status_changed_at = '2020-01-01' WHERE id = $1", [ids[6]]);
+  const { pending } = await quotes.summarize();
+  expect(pending.count).toBe(7);
+  expect(pending.oldest.map((quote) => quote.id)).toEqual([ids[6], ...ids.slice(0, 4)]);
 });

@@ -11,6 +11,10 @@ export function createQuoteRoutes(quotes: QuoteRepository): Router {
     res.json({ quotes: await quotes.list() });
   });
 
+  router.get("/summary", async (_req, res) => {
+    res.json(await quotes.summarize());
+  });
+
   router.post("/", async (req, res) => {
     const result = validateNewQuote(req.body);
     if (!result.ok) {

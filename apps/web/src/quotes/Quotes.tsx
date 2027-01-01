@@ -1,24 +1,36 @@
 import type { Client } from "../clients/api";
 import { LoadError } from "../LoadError";
-import { useList, type List } from "../useList";
+import { useLoad, type Loaded } from "../useLoad";
 import { listQuotes } from "./api";
 import { QuoteForm } from "./QuoteForm";
 import { QuoteItem } from "./QuoteItem";
 
-export function Quotes({ clients }: { clients: List<Client> }) {
-  const { items, failed, reload } = useList(listQuotes);
+interface QuotesProps {
+  clients: Loaded<Client[]>;
+  /** Avisa que se creó una cotización o cambió un estado. */
+  onChanged: () => void;
+}
+
+export function Quotes({ clients, onChanged }: QuotesProps) {
+  const { data: items, failed, reload } = useLoad(listQuotes);
+
+  function handleChanged() {
+    reload();
+    onChanged();
+  }
+
   return (
     <section aria-labelledby="quotes-title">
       <h2 id="quotes-title">Cotizaciones</h2>
-      {clients.items?.length === 0 && <p>Para crear una cotización, primero agrega un cliente.</p>}
-      {clients.items && clients.items.length > 0 && <QuoteForm clients={clients.items} onCreated={reload} />}
+      {clients.data?.length === 0 && <p>Para crear una cotización, primero agrega un cliente.</p>}
+      {clients.data && clients.data.length > 0 && <QuoteForm clients={clients.data} onCreated={handleChanged} />}
       {failed && <LoadError message="No se pudo cargar la lista de cotizaciones." onRetry={reload} />}
       {!items && !failed && <p>Cargando cotizaciones…</p>}
       {items?.length === 0 && <p>Aún no hay cotizaciones.</p>}
       {items && items.length > 0 && (
         <ul>
           {items.map((quote) => (
-            <QuoteItem key={quote.id} quote={quote} onChanged={reload} />
+            <QuoteItem key={quote.id} quote={quote} onChanged={handleChanged} />
           ))}
         </ul>
       )}

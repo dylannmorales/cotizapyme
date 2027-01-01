@@ -56,6 +56,13 @@ describe("/api/quotes", () => {
     ]);
   });
 
+  it("entrega el resumen del panel", async () => {
+    const res = await api().get("/api/quotes/summary");
+    expect(res.status).toBe(200);
+    expect(res.body).toMatchObject({ pending: { count: 1, amount: 1000 }, won: 3, lost: 1, closeRate: 0.75 });
+    expect(res.body.pending.oldest[0].client.name).toBe("Ana");
+  });
+
   it("crea una cotización", async () => {
     const res = await api().post("/api/quotes").send(valid);
     expect(res.status).toBe(201);
