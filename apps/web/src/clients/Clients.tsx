@@ -1,10 +1,10 @@
 import { LoadError } from "../LoadError";
-import type { List } from "../useList";
+import type { Loaded } from "../useLoad";
 import type { Client } from "./api";
 import { ClientForm } from "./ClientForm";
 
-export function Clients({ clients }: { clients: List<Client> }) {
-  const { items, failed, reload } = clients;
+export function Clients({ clients }: { clients: Loaded<Client[]> }) {
+  const { data: items, failed, reload } = clients;
   return (
     <section aria-labelledby="clients-title">
       <h2 id="clients-title">Clientes</h2>

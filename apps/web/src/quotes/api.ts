@@ -16,10 +16,23 @@ export interface Quote {
   amount: number;
   status: QuoteStatus;
   sentAt: string;
+  statusChangedAt: string;
+}
+
+export interface QuoteSummary {
+  pending: { count: number; amount: number; oldest: Quote[] };
+  won: number;
+  lost: number;
+  /** Entre 0 y 1, o null si aún no hay cotizaciones ganadas ni perdidas. */
+  closeRate: number | null;
 }
 
 export async function listQuotes(signal: AbortSignal): Promise<Quote[]> {
   return (await getJson<{ quotes: Quote[] }>("/api/quotes", signal)).quotes;
+}
+
+export function getSummary(signal: AbortSignal): Promise<QuoteSummary> {
+  return getJson<QuoteSummary>("/api/quotes/summary", signal);
 }
 
 /** El monto va como null si no se pudo interpretar. La API responde con el mensaje. */

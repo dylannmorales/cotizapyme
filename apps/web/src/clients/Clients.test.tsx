@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { useList } from "../useList";
+import { useLoad } from "../useLoad";
 import { listClients } from "./api";
 import { Clients } from "./Clients";
 
@@ -15,7 +15,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const ClientsPage = () => <Clients clients={useList(listClients)} />;
+const ClientsPage = () => <Clients clients={useLoad(listClients)} />;
 const ana = { id: "1", name: "Ana", email: null };
 const list = (...clients: object[]) => Response.json({ clients });
 const posts = () => fetchMock.mock.calls.filter(([, init]) => init?.method === "POST");
