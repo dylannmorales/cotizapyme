@@ -3,8 +3,8 @@
 Aplicación para que una pyme registre sus cotizaciones y no olvide hacerles seguimiento.
 
 **Estado:** en desarrollo. Ya se pueden crear clientes y cotizaciones, cambiar
-el estado de cada cotización y ver un panel con pendientes y porcentaje de cierre. Los
-recordatorios aún no están construidos. Todavía no hay inicio de sesión, así que no debe publicarse con datos reales.
+el estado de cada cotización y ver un panel con pendientes y porcentaje de cierre. También
+envía recordatorios por correo. Todavía no hay inicio de sesión, así que no debe publicarse con datos reales.
 
 ## Tecnologías
 
@@ -24,6 +24,14 @@ npm run dev
 
 Abre http://localhost:5173. Después de actualizar el código, repite `npm install` y
 `npm run migrate`.
+
+## Recordatorios
+
+`npm run reminders` envía a la pyme un correo con las cotizaciones que llevan 3 días o más
+sin movimiento. Se ejecuta una vez y termina, así que en un servidor hay que programarlo
+una vez al día. En local, los correos se ven en http://localhost:8025 y no se entregan.
+
+Si tu `.env` es anterior a esta función, copia las variables nuevas de `.env.example`.
 
 ## Pruebas
 
@@ -60,4 +68,6 @@ docs       Criterios de aceptación y casos límite de cada tarea
   todos los equipos.
 - **Correo único garantizado por la base:** comprobarlo solo en el código fallaría con
   dos altas simultáneas.
+- **Recordatorios como comando aparte:** la API puede reiniciarse o tener varias copias
+  sin duplicar ni perder avisos.
 - **Proxy en desarrollo:** la web llama a `/api` en su mismo origen y no requiere CORS.

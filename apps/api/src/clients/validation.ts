@@ -37,6 +37,6 @@ export function validateNewClient(body: unknown): ValidationResult<NewClient> {
   return { ok: true, value: { name, email: (email as string) || null } };
 }
 
-function isEmail(value: string): boolean {
+export function isEmail(value: string): boolean {
   return value.length <= MAX_EMAIL && EMAIL.test(value) && !hasControlCharacters(value);
 }
