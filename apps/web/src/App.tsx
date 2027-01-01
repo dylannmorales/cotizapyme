@@ -1,5 +1,8 @@
-import { Clients } from "./clients/Clients";
 import { useEffect, useState } from "react";
+import { listClients } from "./clients/api";
+import { Clients } from "./clients/Clients";
+import { Quotes } from "./quotes/Quotes";
+import { useList } from "./useList";
 
 const MESSAGES = {
   checking: "Comprobando el sistema…",
@@ -9,6 +12,8 @@ const MESSAGES = {
 
 export function App() {
   const [status, setStatus] = useState<keyof typeof MESSAGES>("checking");
+  // Se comparte: un cliente nuevo debe aparecer también al crear una cotización.
+  const clients = useList(listClients);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -25,7 +30,8 @@ export function App() {
     <main>
       <h1>CotizaPyme</h1>
       <p role="status">{MESSAGES[status]}</p>
-      <Clients />
+      <Quotes clients={clients} />
+      <Clients clients={clients} />
     </main>
   );
 }

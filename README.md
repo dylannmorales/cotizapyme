@@ -2,9 +2,9 @@
 
 Aplicación para que una pyme registre sus cotizaciones y no olvide hacerles seguimiento.
 
-**Estado:** en desarrollo. Ya se pueden crear y listar clientes. Cotizaciones,
-recordatorios y panel aún no están construidos. Todavía no hay inicio de sesión, así
-que no debe publicarse con datos reales.
+**Estado:** en desarrollo. Ya se pueden crear clientes y cotizaciones, y cambiar
+el estado de cada cotización. Recordatorios y panel aún no están construidos. Todavía
+no hay inicio de sesión, así que no debe publicarse con datos reales.
 
 ## Tecnologías
 

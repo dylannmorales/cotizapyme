@@ -4,6 +4,7 @@ import { createApp } from "../src/app.js";
 import { DuplicateEmailError, type ClientRepository } from "../src/clients/repository.js";
 import { validateNewClient } from "../src/clients/validation.js";
 import { fakeClients } from "./support/fake-clients.js";
+import { fakeQuotes } from "./support/fake-quotes.js";
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -57,7 +58,7 @@ describe("validateNewClient", () => {
 
 describe("/api/clients", () => {
   const api = (overrides?: Partial<ClientRepository>) =>
-    request(createApp({ checkDatabase: async () => {}, clients: fakeClients(overrides) }));
+    request(createApp({ checkDatabase: async () => {}, clients: fakeClients(overrides), quotes: fakeQuotes() }));
 
   it("lista los clientes", async () => {
     const client = { id: "1", name: "Ana", email: null };

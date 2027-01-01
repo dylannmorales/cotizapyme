@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { createApp } from "../src/app.js";
 import { createClientRepository } from "../src/clients/repository.js";
 import { checkDatabase, createPool } from "../src/db.js";
+import { createQuoteRepository } from "../src/quotes/repository.js";
 import { developmentDatabaseUrl } from "./support/database.js";
 
 afterEach(() => {
@@ -15,6 +16,7 @@ async function getHealth(databaseUrl: string) {
     const app = createApp({
       checkDatabase: () => checkDatabase(pool),
       clients: createClientRepository(pool),
+      quotes: createQuoteRepository(pool),
     });
     return await request(app).get("/api/health");
   } finally {
