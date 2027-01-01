@@ -2,10 +2,8 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 
-// Cada sección tiene sus propias pruebas.
-vi.mock("./clients/Clients", () => ({ Clients: () => null }));
-vi.mock("./dashboard/Dashboard", () => ({ Dashboard: () => null }));
-vi.mock("./quotes/Quotes", () => ({ Quotes: () => null }));
+// La sesión y las secciones tienen sus propias pruebas.
+vi.mock("./session/Session", () => ({ Session: () => null }));
 
 afterEach(() => {
   cleanup();

@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
+import { SESSION_FILE, user } from "./e2e/user.js";
 
 const isCI = Boolean(process.env.CI);
 // Puertos y base propios, para no usar los servidores ni los datos de desarrollo.
@@ -21,12 +22,25 @@ export default defineConfig({
     baseURL: WEB_URL,
     trace: "retain-on-failure",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    { name: "setup", testMatch: "*.setup.ts" },
+    {
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"], storageState: SESSION_FILE },
+      dependencies: ["setup"],
+    },
+  ],
   webServer: [
     {
       command: "npm run start:e2e -w @cotizapyme/api",
       url: `${API_URL}/api/health`,
-      env: { DATABASE_URL: databaseUrl.href, PORT: "3100" },
+      env: {
+        DATABASE_URL: databaseUrl.href,
+        PORT: "3100",
+        COOKIE_SECURE: "false",
+        E2E_EMAIL: user.email,
+        E2E_PASSWORD: user.password,
+      },
     },
     {
       command: "npm run dev -w @cotizapyme/web -- --port 5273",

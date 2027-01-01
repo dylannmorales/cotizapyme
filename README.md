@@ -4,7 +4,8 @@ Aplicación para que una pyme registre sus cotizaciones y no olvide hacerles seg
 
 **Estado:** en desarrollo. Ya se pueden crear clientes y cotizaciones, cambiar
 el estado de cada cotización y ver un panel con pendientes y porcentaje de cierre. También
-envía recordatorios por correo. Todavía no hay inicio de sesión, así que no debe publicarse con datos reales.
+envía recordatorios por correo. Se entra con correo y contraseña. Falta
+prepararla para publicarla en un servidor.
 
 ## Tecnologías
 
@@ -19,19 +20,21 @@ npm install
 cp .env.example .env
 docker compose up -d --wait
 npm run migrate
+npm run create-user -- tu-correo@example.com
 npm run dev
 ```
 
-Abre http://localhost:5173. Después de actualizar el código, repite `npm install` y
-`npm run migrate`.
+`create-user` muestra la contraseña una sola vez. Si la pierdes, repite el comando para
+obtener otra. Luego abre http://localhost:5173.
+
+Después de actualizar el código, repite `npm install` y
+`npm run migrate`, y revisa si hay variables nuevas en `.env.example`.
 
 ## Recordatorios
 
 `npm run reminders` envía a la pyme un correo con las cotizaciones que llevan 3 días o más
 sin movimiento. Se ejecuta una vez y termina, así que en un servidor hay que programarlo
 una vez al día. En local, los correos se ven en http://localhost:8025 y no se entregan.
-
-Si tu `.env` es anterior a esta función, copia las variables nuevas de `.env.example`.
 
 ## Pruebas
 
@@ -70,4 +73,6 @@ docs       Criterios de aceptación y casos límite de cada tarea
   dos altas simultáneas.
 - **Recordatorios como comando aparte:** la API puede reiniciarse o tener varias copias
   sin duplicar ni perder avisos.
+- **Sesiones en la base y no JWT:** cerrar sesión o renovar una contraseña corta el
+  acceso de inmediato, sin esperar a que venza un token.
 - **Proxy en desarrollo:** la web llama a `/api` en su mismo origen y no requiere CORS.

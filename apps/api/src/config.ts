@@ -1,6 +1,8 @@
 export interface Config {
   databaseUrl: string;
   port: number;
+  /** Exige HTTPS para la cookie de sesión. */
+  secureCookie: boolean;
 }
 
 /** Valida la configuración al arrancar, para fallar pronto y con un mensaje claro. */
@@ -8,6 +10,7 @@ export function loadConfig(env: NodeJS.ProcessEnv): Config {
   return {
     databaseUrl: parseDatabaseUrl(env.DATABASE_URL),
     port: parsePort(env.PORT),
+    secureCookie: parseSecureCookie(env.COOKIE_SECURE),
   };
 }
 
@@ -29,4 +32,11 @@ function parsePort(value: string | undefined): number {
     throw new Error("PORT debe ser un número entero entre 1 y 65535.");
   }
   return port;
+}
+
+// Si falta la variable se exige HTTPS: un olvido al publicar no debe exponer sesiones.
+function parseSecureCookie(value: string | undefined): boolean {
+  if (!value || value === "true") return true;
+  if (value === "false") return false;
+  throw new Error("COOKIE_SECURE debe ser true o false.");
 }
